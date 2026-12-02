@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - DNS Switch</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; color: #333; background-color: #fafafa; }
+        .container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+        h1 { font-size: 2rem; margin-bottom: 8px; color: #111; }
+        .effective-date { color: #666; font-size: 0.95rem; margin-bottom: 40px; }
+        h2 { font-size: 1.25rem; margin-top: 36px; margin-bottom: 12px; color: #111; }
+        p, li { font-size: 1rem; margin-bottom: 12px; color: #444; }
+        ul { padding-left: 24px; margin-bottom: 12px; }
+        li { margin-bottom: 6px; }
+        a { color: #1a73e8; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="effective-date">Effective date: December 2, 2026</p>
+
+        <p>This privacy policy describes how the DNS Switch Android application ("the App") handles your information. The App lets you switch your device's DNS between Cloudflare's 1.1.1.1 resolver and your network's default DNS, from a Quick Settings tile or the App's main screen.</p>
+
+        <h2>Information We Collect</h2>
+        <p>The App does <strong>not</strong> collect, store, or transmit any personal information to us. There are no accounts, no login, no analytics, no advertising, and no crash reporting. We, the developers, never receive any data from the App.</p>
+
+        <h2>How the App Works (VPN Service)</h2>
+        <p>To change your DNS without root access, the App uses Android's <code>VpnService</code> to create a local, on-device VPN. This VPN is used <strong>only for DNS</strong>:</p>
+        <ul>
+            <li>Only DNS lookups (the domain names your apps ask to resolve) are routed through the VPN. All other internet traffic goes directly over your normal connection and is never seen, inspected, or modified by the App.</li>
+            <li>DNS lookups are forwarded, encrypted with DNS-over-HTTPS, to Cloudflare's 1.1.1.1 resolver, and the answers are passed back to the requesting app.</li>
+            <li>The App does not log, store, or keep any history of DNS lookups or browsing activity. Lookups are held in memory only for the moment needed to forward them.</li>
+        </ul>
+        <p>When the switch is off, the VPN is stopped and your device uses your network's default DNS as usual.</p>
+
+        <h2>Data Shared With Cloudflare</h2>
+        <p>While the switch is on, each DNS lookup is sent to Cloudflare's public DNS resolver (1.1.1.1 / 1.0.0.1) so that it can be answered. As with any DNS resolver, Cloudflare receives the domain name being looked up and the IP address the request comes from. This is the only data that leaves your device because of the App, and it is sent only to resolve your lookups.</p>
+        <p>Cloudflare's handling of this data is governed by the <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">1.1.1.1 Public DNS Resolver privacy commitment</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>. The App is not made by or affiliated with Cloudflare.</p>
+
+        <h2>Data Sharing</h2>
+        <p>We do not sell, rent, or share any data with anyone. Apart from the DNS lookups sent to Cloudflare as described above, the App shares no data with any third party.</p>
+
+        <h2>Data Stored on Your Device</h2>
+        <p>The App does not store any user data. It does not take part in Android backup.</p>
+
+        <h2>Device Permissions</h2>
+        <ul>
+            <li><strong>Internet</strong> &mdash; Required to send DNS lookups to Cloudflare over DNS-over-HTTPS.</li>
+            <li><strong>VPN service</strong> &mdash; Required to route your device's DNS lookups through the App. Android asks for your consent the first time you turn the switch on, and shows a key icon in the status bar while it is active.</li>
+            <li><strong>Quick Settings tile</strong> &mdash; Lets you toggle the switch from the notification shade.</li>
+        </ul>
+        <p>The App does not access your location, camera, microphone, contacts, files, or any other sensitive device features.</p>
+
+        <h2>Children's Privacy</h2>
+        <p>The App does not collect personal information from anyone, including children. It contains no advertising, tracking, social features, or in-app purchases.</p>
+
+        <h2>Changes to This Policy</h2>
+        <p>If this privacy policy is updated, the changes will be posted on this page with a revised effective date.</p>
+
+        <h2>Contact</h2>
+        <p>If you have questions about this privacy policy, you can open an issue on the <a href="https://github.com/bdenney/dnsswitch-privacy-policy/issues">GitHub repository</a> for this page.</p>
+    </div>
+</body>
+</html>
